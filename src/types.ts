@@ -65,7 +65,7 @@ export type GameParam = GameId | (string & {});
 /** La linea di stampa di un set: occidentale o asiatica. */
 export type Region = 'WEST' | 'EAST';
 
-/** Il denaro: importo e valuta sempre nello stesso oggetto, mai convertiti. */
+/** Il denaro: importo e valuta sempre nello stesso oggetto. Il client restituisce l'importo com'e' arrivato. */
 export interface Money {
   readonly amount: number;
   /** ISO 4217. */
@@ -265,6 +265,7 @@ export interface Plan {
   readonly rate_limit_rpm: number;
   readonly max_keys: number;
   readonly history_days: number | null;
+  readonly purchasable: boolean;
 }
 
 export interface RefreshLane {

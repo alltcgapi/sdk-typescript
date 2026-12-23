@@ -13,8 +13,8 @@
  * - `QuotaExceededError` (429 `QUOTA_EXCEEDED`) non passa aspettando qualche
  *   secondo: il `Retry-After` che lo accompagna e' fino a mezzanotte UTC o al
  *   rinnovo. Il client non riprova mai.
- * - `TrialExpiredError` (403 `TRIAL_EXPIRED`) non passa mai: i crediti della
- *   prova non tornano, serve un piano. Il client non riprova mai.
+ * - `TrialExpiredError` (403 `TRIAL_EXPIRED`) riguarda le prove storiche o
+ *   negoziate. Il client non riprova mai.
  */
 
 export interface ApiErrorBody {
@@ -58,9 +58,9 @@ export class AuthenticationError extends AllTcgApiError {}
 export class PermissionDeniedError extends AllTcgApiError {}
 
 /**
- * 403 `TRIAL_EXPIRED` — gli 800 crediti della prova sono finiti e non si
- * rinnovano. Non passa aspettando ne' riprovando: serve un piano
- * (`client.plans()`, o `details.plans`).
+ * 403 `TRIAL_EXPIRED`: la prova storica o negoziata è scaduta o i crediti
+ * rimasti non bastano per la richiesta. Il client non riprova. Per cambiare
+ * piano, vedi `client.plans()` o `details.plans`.
  */
 export class TrialExpiredError extends PermissionDeniedError {}
 

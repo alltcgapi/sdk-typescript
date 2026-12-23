@@ -1,11 +1,11 @@
 # @alltcgapi/sdk
 
-TypeScript client for [alltcgapi](https://alltcgapi.com/?utm_source=npm&utm_medium=readme&utm_campaign=sdk_typescript), the trading card game API: nineteen games, one key, one response shape. Cards, sets, sealed products, current prices with their source and their history, for Pokémon, Yu-Gi-Oh!, One Piece, Lorcana, Digimon, Flesh and Blood, Star Wars: Unlimited and more.
+TypeScript client for [alltcgapi](https://alltcgapi.com/?utm_source=npm&utm_medium=owned&utm_campaign=sdk-typescript), the trading card game API: nineteen games, one key, one response shape. Cards, sets, sealed products, current prices with their source and their history, for Pokémon, Yu-Gi-Oh!, One Piece, Lorcana, Digimon, Flesh and Blood, Star Wars: Unlimited and more.
 
 - No runtime dependencies: it uses the platform `fetch` (Node 20+, Deno, Bun, browsers, edge runtimes).
 - Typed responses, typed errors with `code` and `requestId`.
 - Pagination that follows `links.next` for you.
-- Retries with `Retry-After` on rate limits and 5xx, never on quota or an expired trial.
+- Retries with `Retry-After` on rate limits and 5xx, never on `QUOTA_EXCEEDED` or `TRIAL_EXPIRED`.
 
 ```sh
 npm install @alltcgapi/sdk
@@ -13,7 +13,9 @@ npm install @alltcgapi/sdk
 
 ## Quick start
 
-Get a key from the [free API key page](https://alltcgapi.com/free-api-key?utm_source=npm&utm_medium=readme&utm_campaign=sdk_typescript) and put it in `ALLTCG_API_KEY`.
+Get a key from the [free API key page](https://alltcgapi.com/free-api-key?utm_source=npm&utm_medium=owned&utm_campaign=sdk-typescript) and put it in `ALLTCG_API_KEY`.
+
+The free plan covers all 19 games. Verify your email to get 500 credits every month, up to 50 per day. No credit card is required. Commercial use is allowed under the API terms.
 
 ```ts
 import { AllTcgApi } from '@alltcgapi/sdk';
@@ -26,7 +28,7 @@ const card = page.data[0];
 console.log(card.name); // Blue-Eyes White Dragon, the White Phantom Beast
 console.log(card.set.code, card.rarity); // YGO-MAMS Ultra Rare
 
-// Its current quotes: one row per source, variant and language, never blended or converted.
+// Its current quotes: one row per price series, each with its own amount and currency.
 for (const quote of await client.prices.card(card.id)) {
   console.log(quote.source, quote.variant, quote.price.amount, quote.price.currency, quote.as_of);
 }
@@ -82,9 +84,9 @@ try {
   await client.prices.card(id);
 } catch (error) {
   if (error instanceof TrialExpiredError) {
-    // 403 TRIAL_EXPIRED: the trial credits do not come back. See client.plans().
+    // 403 TRIAL_EXPIRED: a historical or custom trial has ended or run out of credits. See client.plans().
   } else if (error instanceof QuotaExceededError) {
-    // 429 QUOTA_EXCEEDED: the daily cap or the period is used up. Not retried.
+    // 429 QUOTA_EXCEEDED: check details.resets_at if present. Verify your email if the error asks you to.
   } else if (error instanceof RateLimitedError) {
     // 429 RATE_LIMITED or CONCURRENCY_LIMIT, after the automatic retries ran out.
   }
@@ -95,7 +97,7 @@ try {
 | --- | --- |
 | `AuthenticationError` | 401: missing, malformed, revoked or expired key |
 | `PermissionDeniedError` | 403: the key may not do this |
-| `TrialExpiredError` | 403 `TRIAL_EXPIRED` (a `PermissionDeniedError`) |
+| `TrialExpiredError` | 403 `TRIAL_EXPIRED` for historical or custom trials (a `PermissionDeniedError`) |
 | `NotFoundError` | 404, or any `*_NOT_FOUND` code |
 | `InvalidRequestError` | 400: unknown or repeated parameter, value outside its vocabulary. `error.param` names it |
 | `RateLimitedError` | 429 `RATE_LIMITED`, `CONCURRENCY_LIMIT`; `retryAfter` in seconds |
@@ -158,10 +160,10 @@ The game ids are `pokemon`, `yugioh`, `onepiece`, `lorcana`, `digimon`, `dragonb
 
 ## Links
 
-- [Documentation](https://alltcgapi.com/docs?utm_source=npm&utm_medium=readme&utm_campaign=sdk_typescript)
-- [API reference](https://alltcgapi.com/docs/api?utm_source=npm&utm_medium=readme&utm_campaign=sdk_typescript)
-- [Pricing](https://alltcgapi.com/pricing?utm_source=npm&utm_medium=readme&utm_campaign=sdk_typescript)
-- [Status](https://alltcgapi.com/status?utm_source=npm&utm_medium=readme&utm_campaign=sdk_typescript)
+- [Documentation](https://alltcgapi.com/docs?utm_source=npm&utm_medium=owned&utm_campaign=sdk-typescript)
+- [API reference](https://alltcgapi.com/docs/api?utm_source=npm&utm_medium=owned&utm_campaign=sdk-typescript)
+- [Pricing](https://alltcgapi.com/pricing?utm_source=npm&utm_medium=owned&utm_campaign=sdk-typescript)
+- [Status](https://alltcgapi.com/status?utm_source=npm&utm_medium=owned&utm_campaign=sdk-typescript)
 
 Game names, card names and card images belong to their owners. alltcgapi is independent and is not endorsed by any game publisher or marketplace.
 

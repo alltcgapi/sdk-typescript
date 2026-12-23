@@ -1,6 +1,6 @@
 {
   "name": "@alltcgapi/sdk",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "TypeScript client for the alltcgapi.com trading card game API: cards, sets, sealed products, current prices and price history for 19 games through one key and one response shape.",
   "license": "MIT",
   "type": "module",
@@ -36,7 +36,7 @@
     "type": "git",
     "url": "git+https://github.com/alltcgapi/sdk-typescript.git"
   },
-  "homepage": "https://alltcgapi.com/docs?utm_source=npm&utm_medium=package&utm_campaign=sdk_typescript",
+  "homepage": "https://alltcgapi.com/docs?utm_source=npm&utm_medium=owned&utm_campaign=sdk-typescript",
   "bugs": {
     "url": "https://github.com/alltcgapi/sdk-typescript/issues"
   },
