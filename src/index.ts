@@ -167,7 +167,7 @@ class SealedResource {
 /**
  * Le quotazioni correnti e il loro storico. Ogni riga dice da dove viene
  * (`source`), cosa misura (`variant`) e di che giorno e' (`as_of`, `date`);
- * importo e valuta stanno sempre insieme e non vengono convertiti.
+ * importo e valuta stanno sempre insieme, e il client restituisce l'importo com'e' arrivato.
  */
 class PricesResource {
   constructor(private readonly http: HttpClient) {}

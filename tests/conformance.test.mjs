@@ -100,9 +100,9 @@ test('response-info: credits, quota and rate limit read from the headers', async
     requestId: '00000000000000000000000000000001',
     errorCode: null,
     creditsCost: 1,
-    quotaLimit: 800,
-    quotaRemaining: 799,
-    quotaReset: null,
+    quotaLimit: 500,
+    quotaRemaining: 499,
+    quotaReset: '2026-12-01T00:00:00Z',
     rateLimitLimit: 5,
     rateLimitRemaining: 4,
   });
@@ -386,7 +386,12 @@ test('envelope-unwrap: one object or one array comes back without data, lists as
   const plans = await api('plans').plans();
   assert.deepEqual(plans.map((p) => p.code), ['FREE', 'DEVELOPER', 'GROWTH', 'PROFESSIONAL', 'ENTERPRISE']);
   assert.deepEqual(plans[0]?.price_month, { amount: 0, currency: 'EUR' });
-  assert.equal(plans[0]?.renews, false);
+  assert.equal(plans[0]?.label, 'Free');
+  assert.equal(plans[0]?.credits, 500);
+  assert.equal(plans[0]?.daily_cap, 50);
+  assert.equal(plans[0]?.renews, true);
+  assert.equal(plans[0]?.purchasable, false);
+  assert.equal(plans[1]?.purchasable, true);
   assert.equal(plans[4]?.credits, null);
 
   const status = await api('status').status();
